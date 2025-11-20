@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Recommender 🎬</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Momo+Signature&display=swap" rel="stylesheet">
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=Momo+Signature&display=swap" rel="stylesheet">
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap" rel="stylesheet">
+
+    <style>
+        body.dark-mode {
+            --bg-color: #121212;
+            --text-color: #eeeeee;
+            --card-bg: #1e1e1e;
+            --navbar-bg: rgba(0, 0, 0, 0.9);
+            --navbar-text: #ffffff;
+            --btn-bg: #0d6efd;
+            --btn-text: #fff;
+        }
+
+        /* Full page background */
+        body.dark-mode,
+        #app-wrapper {
+            background-color: var(--bg-color) !important;
+            color: var(--text-color) !important;
+        }
+
+        /* Navbar */
+        body.dark-mode .navbar {
+            background: var(--navbar-bg) !important;
+        }
+
+        body.dark-mode .navbar .nav-link,
+        body.dark-mode .navbar .navbar-brand {
+            color: var(--navbar-text) !important;
+        }
+
+        /* Cards */
+        body.dark-mode .card {
+            background-color: var(--card-bg) !important;
+            color: var(--text-color) !important;
+        }
+
+        /* Card Title */
+        body.dark-mode .card .card-title {
+            color: #ffffff !important;
+        }
+
+        /* Genre text */
+        body.dark-mode .card .text-muted {
+            color: #eeeeee !important;
+        }
+
+        /* Buttons */
+        body.dark-mode .btn {
+            background-color: var(--btn-bg) !important;
+            color: var(--btn-text) !important;
+            border: none;
+        }
+
+        /* Form controls (inputs) */
+        body.dark-mode .form-control {
+            background-color: #2a2a2a !important;
+            color: #ffffff !important;
+            border-color: #555 !important;
+        }
+
+        /* Links */
+        body.dark-mode a {
+            color: #bb86fc !important;
+        }
+
+        /* AI Result text */
+        body.dark-mode #aiResult {
+            color: #ffffff !important;
+        }
+
+        /* =======================
+           THEME VARIABLES
+        ======================= */
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #222222;
+            --card-bg: #ffffff;
+            --navbar-bg: rgba(0, 0, 0, 0.1);
+            --navbar-text: #222;
+            --btn-bg: #0d6efd;
+            --btn-text: #fff;
+            --link-color: #0d6efd;
+            --form-bg: #ffffff;
+            --form-text: #222;
+        }
+
+        body.dark-mode {
+            --bg-color: #121212;
+            --text-color: #eeeeee;
+            --card-bg: #1e1e1e;
+            --navbar-bg: rgba(0, 0, 0, 0.9);
+            --navbar-text: #ffffff;
+            --btn-bg: #0d6efd;
+            --btn-text: #fff;
+            --link-color: #0d6efd;
+            --form-bg: #1e1e1e;
+            --form-text: #eee;
+        }
+
+        /* =======================
+           BASE STYLES
+        ======================= */
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+            scroll-behavior: smooth;
+            font-family: "Kaushan Script", cursive;
+        }
+
+        body {
+            padding-top: 90px;
+        }
+
+        #app-wrapper {
+            min-height: 100vh;
+            background-color: var(--bg-color);
+            transition: all 0.3s ease;
+        }
+
+        /* =======================
+           NAVBAR
+        ======================= */
+        .navbar {
+            background: var(--navbar-bg) !important;
+            color: var(--navbar-text) !important;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .navbar .nav-link,
+        .navbar .navbar-brand {
+            color: var(--navbar-text) !important;
+            transition: color 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(8px);
+        }
+
+        .navbar.scrolled .nav-link,
+        .navbar.scrolled .navbar-brand {
+            color: #fff !important;
+        }
+
+        /* =======================
+           CARDS & BUTTONS
+        ======================= */
+        .card {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+
+        .btn {
+            background-color: var(--btn-bg);
+            color: var(--btn-text);
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-control {
+            background-color: var(--form-bg);
+            color: var(--form-text);
+            border-color: #ccc;
+            transition: all 0.3s ease;
+        }
+
+        a {
+            color: var(--link-color);
+            transition: all 0.3s ease;
+        }
+
+        /* =======================
+           NAV UNDERLINE ANIMATION
+        ======================= */
+        .nav-underline {
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-underline::after {
+            content: "";
+            position: absolute;
+            width: 0%;
+            height: 2px;
+            left: 0;
+            bottom: 0;
+            background-color: var(--link-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-underline:hover::after {
+            width: 100%;
+        }
+
+        /* =======================
+           MOVIE CARD ANIMATION
+        ======================= */
+        .movie-card {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .movie-card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        /* Fade-in animation for movie cards */
+        .movie-card {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .movie-card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hover effect for all movie cards */
+        .movie-card img {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 12px;
+        }
+
+        .movie-card:hover img {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .movie-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app-wrapper">
+        <nav class="navbar navbar-expand-lg fixed-top">
+            <div class="container d-flex align-items-center justify-content-between mt-2">
+                <a class="navbar-brand fw-bold fs-3" href="index.html" style="font-family: 'Kaushan Script', cursive;">
+                    🎬 CineFyle
+                </a>
+
+                <ul class="navbar-nav flex-row">
+                    <li class="nav-item mx-3">
+                        <a class="nav-link nav-underline" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item mx-3">
+                        <a class="nav-link nav-underline" href="recommendations.html">Recommendations</a>
+                    </li>
+                    <li class="nav-item mx-3">
+                        <a class="nav-link nav-underline" href="#about">About</a>
+                    </li>
+                </ul>
+
+                <form class="d-flex">
+                    <input class="form-control me-2" type="search" placeholder="Search movies..." aria-label="Search">
+                    <button class="btn btn-outline-light" type="submit">Search</button>
+                </form>
+
+                <button id="themeToggle" class="btn btn-outline-secondary ms-2">🌙</button>
+            </div>
+        </nav>
+
+        <div class="container mt-5">
+            <div class="card shadow p-4">
+                <h2 class="text-center mb-4">🎬 Movie Recommender</h2>
+                <p class="text-center">Select your favourite genres:</p>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-check"><input class="form-check-input" type="checkbox" value="action">
+                            <label class="form-check-label">Action</label>
+                        </div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" value="drama">
+                            <label class="form-check-label">Drama</label>
+                        </div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" value="sci-fi">
+                            <label class="form-check-label">Sci-Fi</label>
+                        </div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" value="crime">
+                            <label class="form-check-label">Crime</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-check"><input class="form-check-input" type="checkbox" value="romance">
+                            <label class="form-check-label">Romance</label>
+                        </div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" value="comedy">
+                            <label class="form-check-label">Comedy</label>
+                        </div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" value="horror">
+                            <label class="form-check-label">Horror</label>
+                        </div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" value="adventure">
+                            <label class="form-check-label">Adventure</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button class="btn btn-primary px-4" onclick="getRecommendations()">
+                        Get Recommendations
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container my-4">
+            <div class="row g-4" id="results"></div>
+        </div>
+
+        <div class="container mt-5">
+            <div class="card shadow p-4">
+                <h2 class="text-center mb-4">💡 AI Movie Recommendation</h2>
+                <p class="text-center">Type your mood, genre, or keyword:</p>
+
+                <div class="d-flex justify-content-center mb-3">
+                    <input id="aiInput" class="form-control w-50 me-2" type="text"
+                        placeholder="e.g., Exciting action or romantic comedy">
+                    <button class="btn btn-success" onclick="getAIRecommendations()">Get AI Recommendation</button>
+                </div>
+
+                <p class="text-center" id="aiResult" style="font-weight: bold;"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =======================
+           THEME TOGGLE
+        ======================= */
+        const themeToggle = document.getElementById("themeToggle");
+
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark-mode");
+            themeToggle.textContent = "☀️";
+        }
+
+        themeToggle.addEventListener("click", () => {
+            document.body.classList.toggle("dark-mode");
+            const isDark = document.body.classList.contains("dark-mode");
+            localStorage.setItem("theme", isDark ? "dark" : "light");
+            themeToggle.textContent = isDark ? "☀️" : "🌙";
+        });
+
+        /* =======================
+           NAVBAR SCROLL EFFECT
+        ======================= */
+        window.addEventListener("scroll", function () {
+            const navbar = document.querySelector(".navbar");
+            if (window.scrollY > 40) {
+                navbar.classList.add("scrolled");
+            } else {
+                navbar.classList.remove("scrolled");
+            }
+        });
+
+        /* =======================
+           MOVIE CARD FADE-IN
+        ======================= */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add("show");
+            });
+        }, { threshold: 0.2 });
+
+        function observeCards() {
+            document.querySelectorAll(".movie-card").forEach(card => observer.observe(card));
+        }
+
+        /* =======================
+           FETCH MOVIES
+        ======================= */
+        async function getRecommendations() {
+            const selectedGenres = Array.from(document.querySelectorAll(".form-check-input:checked"))
+                .map(cb => cb.value);
+
+            if (selectedGenres.length === 0) {
+                alert("Please select at least one genre!");
+                return;
+            }
+
+            const res = await fetch(`http://127.0.0.1:5000/recommend?genres=${selectedGenres.join(",")}`);
+            const data = await res.json();
+
+            const container = document.getElementById("results");
+            container.innerHTML = "";
+
+            data.forEach(movie => {
+                container.innerHTML += `
+                    <div class="col-md-4">
+                        <div class="card movie-card shadow-lg border-0 rounded-4 overflow-hidden">
+                            <img src="${movie.poster}" class="card-img-top" style="height: 350px; object-fit: cover;">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">${movie.title}</h5>
+                                <p class="text-muted mb-0">${movie.genre}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            observeCards();
+        }
+
+        async function getAIRecommendations() {
+            const query = document.getElementById("aiInput").value.trim();
+            if (!query) { alert("Please enter something!"); return; }
+
+            document.getElementById("aiResult").textContent = "Fetching recommendations...";
+            try {
+                const res = await fetch("http://127.0.0.1:5000/ai-recommend", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ query })
+                });
+                const data = await res.json();
+
+                const container = document.getElementById("results");
+                container.innerHTML = "";
+
+                data.recommendation.forEach(movie => {
+                    container.innerHTML += `
+                        <div class="col-md-4">
+                            <div class="card movie-card shadow-lg border-0 rounded-4 overflow-hidden">
+                                <img src="${movie.poster}" class="card-img-top" style="height: 350px; object-fit: cover;">
+                                <div class="card-body">
+                                    <h5 class="card-title fw-bold">${movie.title}</h5>
+                                    <p class="text-muted mb-0">${movie.genre}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                observeCards();
+                document.getElementById("aiResult").textContent = "";
+            } catch (err) {
+                document.getElementById("aiResult").textContent = "Something went wrong!";
+            }
+        }
+    </script>
+</body>
+
+</html>
